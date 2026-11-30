@@ -1,0 +1,81 @@
+{
+  "name": "react-async-state-kit",
+  "version": "0.1.0",
+  "description": "Race-safe, typed async state for React: discriminated-union state, stale-request protection, AbortSignal, retry/reset and clean unmount. Framework-free core.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json",
+    "./core": {
+      "types": "./dist/core.d.ts",
+      "import": "./dist/core.js",
+      "default": "./dist/core.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\" && tsc -p tsconfig.build.json",
+    "prepack": "npm run build",
+    "lint": "eslint .",
+    "typescript": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/winplaybox-npm/react-async-state-kit.git"
+  },
+  "bugs": {
+    "url": "https://github.com/winplaybox-npm/react-async-state-kit/issues"
+  },
+  "homepage": "https://github.com/winplaybox-npm/react-async-state-kit#readme",
+  "keywords": [
+    "react",
+    "hooks",
+    "async",
+    "state",
+    "abort",
+    "abortcontroller",
+    "race-condition",
+    "loading",
+    "discriminated-union",
+    "typescript"
+  ],
+  "author": "winplaybox",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^22.20.7",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^10.16.0",
+    "jsdom": "^31.0.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.74.0",
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2"
+  },
+  "peerDependencies": {
+    "react": ">=18"
+  }
+}
